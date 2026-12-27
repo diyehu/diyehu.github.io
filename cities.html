@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cities | Die Hu</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">DIE HU</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="cities.html" aria-current="page">Cities</a>
+    </nav>
+  </header>
+  <main class="cities">
+    <h1>Cities</h1>
+    <p>I’ll share snapshots from my travels here, offering a glimpse of the cities through my eyes.</p>
+    <div class="gallery">
+      <a href="images/cities/toronto-01.jpg" data-count="5" data-intro="">
+        <img src="images/covers/toronto.jpg" alt="">
+        <span>Toronto</span>
+      </a>
+      <a href="images/cities/vancouver-01.jpg" data-count="8" data-intro="">
+        <img src="images/covers/vancouver.jpg" alt="">
+        <span>Vancouver</span>
+      </a>
+      <a href="images/cities/quebec-city-01.jpg" data-count="6" data-intro="">
+        <img src="images/covers/quebec-city.jpg" alt="">
+        <span>Quebec City</span>
+      </a>
+      <a href="images/cities/singapore-01.jpg" data-count="8" data-intro="">
+        <img src="images/covers/singapore.jpg" alt="">
+        <span>Singapore</span>
+      </a>
+      <a href="images/cities/london-01.jpg" data-count="7" data-intro="">
+        <img src="images/covers/london.jpg" alt="">
+        <span>London</span>
+      </a>
+      <a href="images/cities/edinburgh-01.jpg" data-count="4" data-intro="">
+        <img src="images/covers/edinburgh.jpg" alt="">
+        <span>Edinburgh</span>
+      </a>
+    </div>
+    <dialog aria-labelledby="city">
+      <button id="close" aria-label="Close" autofocus>×</button>
+      <button id="prev" aria-label="Previous photo">‹</button>
+      <div id="frame"></div>
+      <button id="next" aria-label="Next photo">›</button>
+      <div id="info"><strong id="city"></strong><span id="counter" aria-live="polite"></span><div id="intro"></div></div>
+    </dialog>
+    <script src="assets/gallery.js"></script>
+  </main>
+</body>
+</html>
