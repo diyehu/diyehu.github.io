@@ -60,3 +60,77 @@
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(number + (dx < 0 ? 1 : -1));
   };
 })();
+/* Photography watermark */
+(() => {
+  const frame = document.getElementById("frame");
+  if (!frame) return;
+
+  const watermark = document.createElement("div");
+  watermark.textContent = "© Die Hu";
+
+  Object.assign(watermark.style, {
+    position: "absolute",
+    color: "rgba(255, 255, 255, 0.65)",
+    fontFamily: "Montserrat, Arial, sans-serif",
+    fontSize: "clamp(12px, 1.2vw, 18px)",
+    fontWeight: "400",
+    letterSpacing: "1px",
+    textShadow: "0 1px 3px rgba(0,0,0,0.45)",
+    pointerEvents: "none",
+    userSelect: "none",
+    zIndex: "10"
+  });
+
+  const viewer = document.querySelector("dialog");
+  viewer.appendChild(watermark);
+
+  function updateWatermark() {
+    const img = frame.querySelector("img");
+
+    if (!img || !img.naturalWidth) {
+      watermark.style.display = "none";
+      return;
+    }
+
+    const rect = img.getBoundingClientRect();
+    const parent = viewer.getBoundingClientRect();
+
+    const scale = Math.min(
+      rect.width / img.naturalWidth,
+      rect.height / img.naturalHeight
+    );
+
+    const width = img.naturalWidth * scale;
+    const height = img.naturalHeight * scale;
+
+    watermark.style.display = "block";
+    watermark.style.left =
+      rect.left - parent.left +
+      (rect.width + width) / 2 - 18 + "px";
+
+    watermark.style.top =
+      rect.top - parent.top +
+      (rect.height + height) / 2 - 14 + "px";
+
+    watermark.style.transform = "translate(-100%, -100%)";
+  }
+
+  const observer = new MutationObserver(() => {
+    const img = frame.querySelector("img");
+
+    if (img) {
+      img.draggable = false;
+      img.addEventListener("load", updateWatermark);
+    }
+
+    updateWatermark();
+  });
+
+  observer.observe(frame, { childList: true });
+
+  window.addEventListener("resize", updateWatermark);
+
+  frame.addEventListener("contextmenu", e => {
+    e.preventDefault();
+  });
+})();
